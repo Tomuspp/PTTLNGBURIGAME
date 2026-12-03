@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>image preview</title>
+<style>body{margin:0;background:#111;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px}img{width:100%;display:block}</style>
+<script>
+for(let i=1;i<=13;i++){const n=String(i).padStart(2,'0');for(const p of ['q','a'])document.write(`<img src="../img/${i===2&&p==='q'?'terminal.jpg':p+n+'.svg'}">`)}
+</script>

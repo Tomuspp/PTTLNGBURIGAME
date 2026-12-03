@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#063a2a"/><stop offset="1" stop-color="#0d6b4a"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect width="1600" height="900" fill="url(#glow)"/>
+<g opacity=".08" fill="none" stroke="#fff" stroke-width="3">
+ <path d="M0 760 Q200 720 400 760 T800 760 T1200 760 T1600 760"/>
+ <path d="M0 810 Q200 770 400 810 T800 810 T1200 810 T1600 810"/>
+ <path d="M0 860 Q200 820 400 860 T800 860 T1200 860 T1600 860"/>
+</g>
+<g><rect x="0" y="0" width="400" height="14" fill="#F5B700"/><rect x="400" y="0" width="400" height="14" fill="#1E9BE0"/><rect x="800" y="0" width="400" height="14" fill="#EC4899"/><rect x="1200" y="0" width="400" height="14" fill="#1F9D55"/></g>
+
+<text x="80" y="110" font-family="Kanit, 'Leelawadee UI', Tahoma, sans-serif" font-size="44" font-weight="700" fill="#fff" opacity=".85">เฉลยข้อ 6</text>
+<g transform="translate(1430 95)"><circle r="56" fill="#22c55e"/><path d="M-26 2 L-6 24 L30 -20" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g opacity=".18"><g transform="translate(540 250)">
+    <rect x="245" y="40" width="30" height="420" rx="8" fill="#cfd6e4"/>
+    <path d="M40 60 L470 60 L520 120 L470 180 L40 180 Z" fill="#1F9D55"/>
+    <text x="270" y="142" font-family="Kanit, 'Leelawadee UI', Tahoma, sans-serif" font-size="64" font-weight="700" fill="#fff" text-anchor="middle">LMPT2</text>
+    <path d="M480 230 L50 230 L0 290 L50 350 L480 350 Z" fill="#F5B700"/>
+    <text x="250" y="312" font-family="Kanit, 'Leelawadee UI', Tahoma, sans-serif" font-size="64" font-weight="700" fill="#2a1f00" text-anchor="middle">? ? ?</text>
+  </g></g>
+<text x="800" y="536.5" font-family="Kanit, 'Leelawadee UI', Tahoma, sans-serif" font-size="190" font-weight="800" fill="#fff" text-anchor="middle">หนองแฟบ</text>
+<text x="800" y="740" font-family="Kanit, 'Leelawadee UI', Tahoma, sans-serif" font-size="54" fill="#d6ffe9" text-anchor="middle">Nong Fab → Map Ta Phut Terminal 2</text>
+</svg>
