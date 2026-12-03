@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+<rect width="800" height="800" fill="#0c1c44"/>
+<circle cx="400" cy="400" r="300" fill="#1E9BE0"/>
+<ellipse cx="300" cy="340" rx="38" ry="52" fill="#1b1b1b"/><ellipse cx="500" cy="340" rx="38" ry="52" fill="#1b1b1b"/>
+<circle cx="312" cy="322" r="12" fill="#fff"/><circle cx="512" cy="322" r="12" fill="#fff"/>
+<path d="M270 480 Q400 590 530 480" fill="none" stroke="#1b1b1b" stroke-width="26" stroke-linecap="round"/>
+<circle cx="230" cy="450" r="34" fill="#ff6b8a" opacity=".45"/><circle cx="570" cy="450" r="34" fill="#ff6b8a" opacity=".45"/>
+<text x="400" y="770" font-family="Kanit, 'Leelawadee UI', Tahoma, sans-serif" font-size="54" font-weight="700" fill="#fff" text-anchor="middle">น้องฟ้า</text>
+</svg>
