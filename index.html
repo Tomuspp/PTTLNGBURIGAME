@@ -171,6 +171,17 @@ label{cursor:pointer}
 .pbtn.sel{border-color:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.35);transform:scale(.97)}
 .pbtn.sel::after{content:'✓';font-size:26px;font-weight:800}
 .psend{margin:0 12px 14px}
+.pimg{display:block;margin:10px auto 0;max-width:calc(100% - 24px);max-height:30vh;border-radius:12px;object-fit:contain;background:rgba(0,0,0,.15)}
+.pgrid.six .pbtn{min-height:58px}
+.pl.fit{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+.pl.fit .pimg{flex:0 1 auto;min-height:60px;width:auto}
+.pl.fit .pgrid{flex:1 0 auto}
+.pl.fit .pbtn{min-height:56px}
+.pl.fit .pgrid.six .pbtn{min-height:46px;padding:6px}
+.prev{display:flex;gap:8px;justify-content:center;align-items:flex-start;width:100%}
+.prev figure{margin:0;flex:1;max-width:34vw;font-size:15px;font-weight:700}
+.prev img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px;background:rgba(0,0,0,.15)}
+.prev .op{align-self:center;font-size:22px;font-weight:800}
 .tpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:380px}
 .tpick button{padding:18px 8px;font-size:22px;font-weight:800;border:4px solid transparent}
 .tpick button.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
@@ -282,7 +293,8 @@ const IDB={db:null,
   async get(k){try{const db=await this.open();return await new Promise(res=>{const r=db.transaction('b').objectStore('b').get(k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}catch(e){return null}},
   async del(k){try{const db=await this.open();db.transaction('b','readwrite').objectStore('b').delete(k)}catch(e){}}};
 const URLC={};
-const okURL=v=>typeof v==='string'&&/^(https?:\/\/|img\/[\w.-]+$)/.test(v);
+const okURL=v=>typeof v==='string'&&/^(https?:\/\/|img\/(?:[\w-]+\/)?[\w.-]+$)/.test(v);
+const webImg=r=>r&&!r.startsWith('idb:')&&okURL(r)?r:undefined; // only web/repo images can reach phones
 async function imgURL(ref){
   if(!ref)return null;if(!ref.startsWith('idb:'))return okURL(ref)?ref:null;
   if(URLC[ref])return URLC[ref];const b=await IDB.get(ref);return b?(URLC[ref]=URL.createObjectURL(b)):null}
@@ -440,7 +452,7 @@ function editorView(errs){
     resultsCard(),
     h('div',{class:'tabs'},GAMES.map((g,i)=>h('button',{class:'tab'+(ETAB===i?' on':''),onclick:()=>{ETAB=i;ev()}},`${g.short} · ${g.name} (${(i?FS:QS).length} ข้อ)`))),
     h('p',{class:'mute',style:'margin-top:0'},quiz?'ติ๊กวงกลมหน้าคำตอบที่ถูก · ช่องคำตอบที่เว้นว่างจะไม่แสดง (ใช้ทำข้อ ถูก/ผิด ได้) · ติ๊ก “ข้อซ้อม” = ไม่คิดคะแนน':
-      'ต่อข้อ: รูปหน้าผสม + รูปต้นแบบ 2 รูปพร้อมชื่อ + ชื่อหลอก 4 ชื่อ (เกมสลับตำแหน่ง 6 ชื่อให้เอง) · 🔒 รูปเก็บในเบราว์เซอร์นี้เท่านั้น ไม่ขึ้นเว็บ ถ้าจะย้ายเครื่องให้ส่งออก JSON'),
+      'ต่อข้อ: รูปหน้าผสม + รูปต้นแบบ 2 รูปพร้อมชื่อ + ชื่อหลอก 4 ชื่อ (เกมสลับตำแหน่ง 6 ชื่อให้เอง) · 📱 รูปจะขึ้นมือถือผู้เล่นด้วย ถ้าใส่เป็น path ใน repo (img/faces/...) · รูปที่อัปโหลดในหน้านี้ขึ้นเฉพาะจอใหญ่'),
     list,
     h('div',{class:'row'},
       h('button',{class:'btn small',onclick:()=>{arr.push(quiz?{q:'',a:['','','',''],correct:0,time:20}:{q:'',a:'',b:'',img:'',fa:'',fb:'',decoys:['','','',''],time:30});save();ev()}},'+ เพิ่มข้อ'),
@@ -488,15 +500,17 @@ function fEditor(q,i){
 
 function imgField(q,field,label,save){
   const thumb=h('div',{class:'thumb'});let rm,urlIn;
-  const render=async()=>{const u=await imgURL(q[field]);thumb.replaceChildren(u?h('img',{src:u,alt:''}):h('span',{class:'mute'},'ไม่มีรูป'));rm.style.display=q[field]?'':'none'};
+  const note=h('div',{style:'font-size:13px;color:#F5B700'});
+  const render=async()=>{const u=await imgURL(q[field]);thumb.replaceChildren(u?h('img',{src:u,alt:''}):h('span',{class:'mute'},'ไม่มีรูป'));rm.style.display=q[field]?'':'none';
+    note.textContent=q[field]&&q[field].startsWith('idb:')?'รูปนี้ขึ้นเฉพาะจอใหญ่ — ถ้าจะให้ขึ้นมือถือด้วย ใส่ไฟล์ใน img/faces/ ของ repo แล้วพิมพ์ path แทน':''};
   const fin=h('input',{type:'file',accept:'image/*',style:'display:none',onchange:async e=>{const f=e.target.files[0];if(!f)return;
     try{const b=await prepImage(f);const k='idb:'+rid(12);await IDB.put(k,b);q[field]=k;save();urlIn.value='';render()}catch(err){alert('ใช้ไฟล์รูปนี้ไม่ได้')}}});
-  urlIn=h('input',{type:'text',placeholder:'หรือวางลิงก์รูป https://...',value:okURL(q[field])?q[field]:'',onchange:e=>{const v=e.target.value.trim();q[field]=okURL(v)?v:'';if(v&&!okURL(v))e.target.value='';save();render()}});
+  urlIn=h('input',{type:'text',placeholder:'หรือ path ใน repo เช่น img/faces/01-mix.jpg หรือลิงก์ https://...',value:okURL(q[field])?q[field]:'',onchange:e=>{const v=e.target.value.trim();q[field]=okURL(v)?v:'';if(v&&!okURL(v))e.target.value='';save();render()}});
   rm=h('button',{class:'iconbtn',onclick:()=>{q[field]='';urlIn.value='';save();render()}},'ลบรูป');
   render();
   return h('div',null,h('div',{class:'mute',style:'font-size:14px;margin-bottom:4px'},label),
     h('div',{class:'row',style:'flex-wrap:nowrap;align-items:flex-start'},thumb,
-      h('div',{class:'grow',style:'display:grid;gap:6px'},h('div',{class:'row'},h('button',{class:'iconbtn',onclick:()=>fin.click()},'📷 อัปโหลดรูป'),rm),urlIn)),fin)}
+      h('div',{class:'grow',style:'display:grid;gap:6px'},h('div',{class:'row'},h('button',{class:'iconbtn',onclick:()=>fin.click()},'📷 อัปโหลดรูป'),rm),urlIn,note)),fin)}
 async function imgsToData(arr){
   const out=[];for(const q of arr){const x=clone(q);for(const f of IMGF){if(x[f]&&x[f].startsWith('idb:')){const b=await IDB.get(x[f]);x[f]=b?await blobToData(b):''}}out.push(x)}return out}
 async function exportAll(){return {version:2,questions:await imgsToData(QS),faces:await imgsToData(FS)}}
@@ -612,9 +626,10 @@ function stateMsg(){
     hasNext:hasNext(G),teamMode:G.set.teamMode,scoreMode:G.set.scoreMode,
     teams:teamStats(true).map(t=>({n:t.n,score:t.score,rank:t.rank,ans:t.ans})),players:Object.keys(G.players).length};
   if(q&&(ph==='question'||ph==='reveal'||ph==='leader')){
-    s.q={text:q.q,opts:q.a,time:q.time,pick:g.kind==='face'?2:1};
+    s.q={text:q.q,opts:q.a,time:q.time,pick:g.kind==='face'?2:1,img:webImg(q.img)};
     if(ph==='question')s.q.remaining=Math.max(0,q.time*1000-(Date.now()-G.qStart));
-    else{s.q.correct=q.correct;s.counts=G.counts;if(q.ex)s.q.ex=q.ex}}
+    else{s.q.correct=q.correct;s.counts=G.counts;if(q.ex)s.q.ex=q.ex;
+      if(g.kind==='face'){s.q.fa=webImg(q.fa);s.q.fb=webImg(q.fb)}else s.q.rimg=webImg(q.rimg)}}
   if(ph==='reveal'||ph==='leader'||ph==='end')s.top=ranked().slice(0,5).map(p=>({name:p.name,team:p.team,score:p.score}));
   return s}
 
@@ -895,12 +910,14 @@ function pRender(){
       Array.isArray(answered)?h('div',{style:'font-size:24px;font-weight:800'},answered.map(i=>S.q.opts[i]).join(' + ')):h('div',{class:'res'},ANS[answered].s),
       h('div',{class:'pbig'},'ส่งคำตอบแล้ว!'),h('p',null,'รอดูเฉลยบนจอใหญ่...'))));
     const head=h('div',{class:'row',style:'justify-content:space-between;padding:10px 14px 0'},h('b',null,S.label),S.practice?prTag():null,h('span',{class:'ptimer',id:'ptimer'},Math.ceil((deadline-Date.now())/1000)));
-    if(face)return mount(pShell(bg,top,head,
-      h('div',{class:'pq'},S.q.text,h('div',{style:'font-size:15px;font-weight:400;margin-top:4px'},`เลือก 2 ชื่อ · เลือกแล้ว ${SEL.length}/2`)),
-      h('div',{class:'pgrid'},S.q.opts.map((t,k)=>t?h('button',{class:'pbtn'+(SEL.includes(k)?' sel':''),style:'background:'+ANS[k].c,onclick:()=>faceToggle(k)},h('span',null,t)):null)),
+    const qimg=S.q.img?h('img',{class:'pimg',src:S.q.img,alt:''}):null;
+    const pShellQ=(...a)=>{const el=pShell(...a);if(qimg)el.classList.add('fit');return el}; // with an image: fit one screen, image shrinks first
+    if(face)return mount(pShellQ(bg,top,head,
+      h('div',{class:'pq'},S.q.text,h('div',{style:'font-size:15px;font-weight:400;margin-top:4px'},`เลือก 2 ชื่อ · เลือกแล้ว ${SEL.length}/2`)),qimg,
+      h('div',{class:'pgrid six'},S.q.opts.map((t,k)=>t?h('button',{class:'pbtn'+(SEL.includes(k)?' sel':''),style:'background:'+ANS[k].c,onclick:()=>faceToggle(k)},h('span',null,t)):null)),
       h('button',{class:'btn primary big psend',disabled:SEL.length!==2,onclick:faceSend},SEL.length===2?'ส่งคำตอบ ✓':`เลือกอีก ${2-SEL.length} ชื่อ`)));
-    return mount(pShell(bg,top,head,
-      h('div',{class:'pq'},S.q.text),
+    return mount(pShellQ(bg,top,head,
+      h('div',{class:'pq'},S.q.text),qimg,
       h('div',{class:'pgrid'},S.q.opts.map((t,k)=>t?h('button',{class:'pbtn',style:'background:'+ANS[k].c,onclick:()=>answer(k)},h('span',{class:'sh'},ANS[k].s),h('span',null,t)):null))))}
   if(ph==='reveal'||ph==='leader'){
     const L=ME.last&&ME.last.gi===S.gi&&ME.last.qi===S.qi?ME.last:null;const tr=S.teams&&S.teams[ME.team];
@@ -911,8 +928,12 @@ function pRender(){
       else{icon='❌';msg='ยังไม่ถูก'}}
     if(!L&&ph==='reveal')icon='⏳',msg='รอผล...';
     if(L&&L.practice&&sub)sub+=' (ข้อซ้อม ไม่นับ)';
+    const fig=(src,cap)=>h('figure',null,src?h('img',{src,alt:''}):null,cap);
+    const rv=!S.q?null:Array.isArray(S.q.correct)?(S.q.fa||S.q.fb||S.q.img?h('div',{class:'prev'},
+        fig(S.q.fa,S.q.opts[S.q.correct[0]]),h('span',{class:'op'},'+'),fig(S.q.fb,S.q.opts[S.q.correct[1]]),h('span',{class:'op'},'='),fig(S.q.img,'หน้าผสม')):null)
+      :(S.q.rimg?h('img',{class:'pimg',src:S.q.rimg,alt:'',style:'margin:0 auto;max-height:24vh'}):null);
     return mount(pShell(bg,top,h('div',{class:'pbody'},
-      S.practice?prTag():null,
+      S.practice?prTag():null,rv,
       h('div',{class:'res'},icon),h('div',{class:'pbig'},msg),sub?h('div',{style:'font-size:26px;font-weight:800'},sub):null,
       ansTxt&&!(L&&L.ok)?h('div',{style:'font-size:20px'},'เฉลย: '+ansTxt):null,
       h('p',{style:'font-size:20px;margin:6px 0 0'},`อันดับของคุณ: ${ME.rank||'-'} จาก ${S.players}`),
