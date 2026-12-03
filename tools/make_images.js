@@ -108,7 +108,7 @@ ${M[motif](W / 2, 470)}
 <circle cx="${W - 220}" cy="700" r="110" fill="#fff"/><text x="${W - 220}" y="745" font-family="${FONT}" font-size="140" font-weight="800" fill="#0B63CE" text-anchor="middle">?</text>`);
 }
 function aImg(n, big, caption, motif) {
-  const size = big.length > 9 ? 150 : big.length > 6 ? 190 : 240;
+  const size = big.length > 14 ? 120 : big.length > 9 ? 150 : big.length > 6 ? 190 : 240;
   return frame(`
 <text x="80" y="110" font-family="${FONT}" font-size="44" font-weight="700" fill="#fff" opacity=".85">เฉลยข้อ ${n}</text>
 <g transform="translate(${W - 170} 95)"><circle r="56" fill="#22c55e"/><path d="M-26 2 L-6 24 L30 -20" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>
@@ -146,7 +146,7 @@ fs.writeFileSync(path.join(OUT, 'q00.svg'), frame(`
 <text x="80" y="110" font-family="${FONT}" font-size="44" font-weight="700" fill="#F5B700">ข้อซ้อม · ไม่คิดคะแนน</text>
 <g transform="translate(800 440)">${['#F5B700', '#1E9BE0', '#EC4899', '#1F9D55'].map((c, i) => `<circle cx="${(i - 1.5) * 230}" cy="0" r="95" fill="${c}"/>`).join('')}</g>
 <text x="800" y="680" font-family="${FONT}" font-size="64" font-weight="800" fill="#fff" text-anchor="middle">งานกีฬาสีครั้งนี้ชื่ออะไร?</text>`));
-fs.writeFileSync(path.join(OUT, 'a00.svg'), aImg(0, 'PTTLNGBURI GAME', 'ข้อซ้อมไม่คิดคะแนน · ข้อต่อไปนับจริง!', null).replace('เฉลยข้อ 0', 'เฉลยข้อซ้อม'));
+fs.writeFileSync(path.join(OUT, 'a00.svg'), aImg(0, 'LNG BURI GAME 2026', 'ข้อซ้อมไม่คิดคะแนน · ข้อต่อไปนับจริง!', null).replace('เฉลยข้อ 0', 'เฉลยข้อซ้อม'));
 
 // ---------- practice faces (game 2): cartoon faces, no real people ----------
 function face(color, label) {
