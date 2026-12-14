@@ -239,20 +239,20 @@ const GAMES=[
  {kind:'face',short:'เกม 2',name:'หน้านี้ใครผสมใคร?',
   how:['ดูรูปหน้าผสมบนจอใหญ่ — เป็นหน้าของ 2 คนรวมกัน','บนมือถือ เลือก 2 ชื่อจาก 6 ชื่อ แล้วกด “ส่งคำตอบ”','ถูก 2 ชื่อ ได้สูงสุด 1,000 · ถูก 1 ชื่อ ได้ครึ่ง · ยิ่งเร็วยิ่งได้มาก','คะแนนเกมนี้แยกจากเกม 1']}];
 const SAMPLE=[
- {practice:true,q:'ข้อซ้อม: งานกีฬาสีครั้งนี้ชื่องานอะไร?',a:['PTTLNG Fun Run','LNG BURI GAME 2026','LNG Olympic','Rayong Games'],correct:1,time:20,img:'img/q00.svg',rimg:'img/a00.svg',ex:'ข้อซ้อมไม่คิดคะแนน · ข้อต่อไปนับคะแนนจริง!'},
- {q:'บริษัท พีทีที แอลเอ็นจี จำกัด (PTTLNG) ก่อตั้งขึ้นในปี พ.ศ. ใด?',a:['2540','2544','2547','2554'],correct:2,time:20,img:'img/q01.svg',rimg:'img/a01.svg',ex:'ก่อตั้ง 30 ส.ค. 2547 เพื่อสร้างคลังรับ LNG แห่งแรกของประเทศไทย'},
- {q:'คลังรับ LNG แห่งแรกของประเทศไทย (LMPT1) ตั้งอยู่ที่ใด?',a:['แหลมฉบัง จ.ชลบุรี','มาบตาพุด จ.ระยอง','สัตหีบ จ.ชลบุรี','จะนะ จ.สงขลา'],correct:1,time:20,img:'img/terminal.jpg',rimg:'img/a02.svg',ex:'Map Ta Phut LNG Terminal 1 ในนิคมอุตสาหกรรมมาบตาพุด จ.ระยอง'},
- {q:'LMPT1 รับเรือ LNG ลำแรกในปี ค.ศ. ใด?',a:['2008','2011','2015','2018'],correct:1,time:20,img:'img/q03.svg',rimg:'img/a03.svg',ex:'เรือ commissioning cargo ลำแรกเทียบท่า มิ.ย. 2011 (พ.ศ. 2554)'},
- {q:'LNG ลำแรกที่มาถึง LMPT1 มาจากประเทศใด?',a:['ออสเตรเลีย','มาเลเซีย','กาตาร์','สหรัฐอเมริกา'],correct:2,time:20,img:'img/q04.svg',rimg:'img/a04.svg',ex:'Qatargas ส่ง LNG มากับเรือ Golar Viking'},
- {q:'ปัจจุบัน LMPT1 รับ LNG ได้กี่ล้านตันต่อปี?',a:['5','7.5','10','11.5'],correct:3,time:20,img:'img/q05.svg',rimg:'img/a05.svg',ex:'เริ่มที่ 5 ล้านตัน/ปี → ขยายเป็น 10 → 11.5 ล้านตัน/ปี'},
- {q:'คลัง LMPT2 เดิมรู้จักกันในชื่อโครงการอะไร?',a:['หนองแฟบ','หนองคล้า','บ้านฉาง','พลา'],correct:0,time:20,img:'img/q06.svg',rimg:'img/a06.svg',ex:'Nong Fab LNG Receiving Terminal ต่อมาเปลี่ยนชื่อเป็น Map Ta Phut Terminal 2'},
- {q:'LMPT2 รับ LNG ได้กี่ล้านตันต่อปี?',a:['5','7.5','10','11.5'],correct:1,time:20,img:'img/q07.svg',rimg:'img/a07.svg',ex:'LMPT2 รองรับ 7.5 ล้านตันต่อปี'},
- {q:'ถังเก็บ LNG ของ LMPT2 แต่ละถังจุได้กี่ลูกบาศก์เมตร?',a:['160,000','200,000','250,000','300,000'],correct:2,time:20,img:'img/q08.svg',rimg:'img/a08.svg',ex:'LMPT2 มีถัง LNG 2 ถัง ถังละ 250,000 ลูกบาศก์เมตร'},
- {q:'PTTLNG ร่วมทุนกับหน่วยงานใดใน LMPT2 จนเกิดเป็นบริษัท PE LNG?',a:['กฟภ.','กฟน.','กฟผ.','ปตท.สผ.'],correct:2,time:20,img:'img/q09.svg',rimg:'img/a09.svg',ex:'ปตท. และ กฟผ. ลงนามสัญญาร่วมทุนโครงการ LMPT2 เมื่อปี 2565'},
- {q:'LMPT2 รับเรือ LNG ลำแรกในปี ค.ศ. ใด?',a:['2019','2020','2022','2024'],correct:2,time:20,img:'img/q10.svg',rimg:'img/a10.svg',ex:'เรือลำแรกจากกาตาร์มาถึง มิ.ย. 2022 (พ.ศ. 2565)'},
- {q:'LNG ถูกเก็บที่อุณหภูมิประมาณเท่าไร?',a:['-40°C','-90°C','-162°C','-273°C'],correct:2,time:20,img:'img/q11.svg',rimg:'img/a11.svg',ex:'ทำก๊าซธรรมชาติให้เย็นถึง −162°C จะกลายเป็นของเหลว'},
- {q:'เมื่อทำก๊าซธรรมชาติให้เป็น LNG ปริมาตรจะลดลงประมาณกี่เท่า?',a:['6 เท่า','60 เท่า','600 เท่า','6,000 เท่า'],correct:2,time:20,img:'img/q12.svg',rimg:'img/a12.svg',ex:'ปริมาตรลดลงราว 600 เท่า จึงขนส่งทางเรือข้ามทวีปได้คุ้มค่า'},
- {q:'องค์ประกอบหลักของ LNG คือก๊าซอะไร?',a:['มีเทน','โพรเพน','บิวเทน','ไฮโดรเจน'],correct:0,time:15,img:'img/q13.svg',rimg:'img/a13.svg',ex:'มีเทน (CH₄) เป็นส่วนใหญ่ของก๊าซธรรมชาติ'}];
+ {practice:true,q:'ข้อซ้อม: งานกีฬาสีครั้งนี้ชื่องานอะไร?',a:['PTTLNG Fun Run','LNG BURI GAME 2026','LNG Olympic','Rayong Games'],correct:1,time:10,img:'img/q00.svg',rimg:'img/a00.svg',ex:'ข้อซ้อมไม่คิดคะแนน · ข้อต่อไปนับคะแนนจริง!'},
+ {q:'บริษัท พีทีที แอลเอ็นจี จำกัด (PTTLNG) ก่อตั้งขึ้นในปี พ.ศ. ใด?',a:['2540','2544','2547','2554'],correct:2,time:10,img:'img/q01.svg',rimg:'img/a01.svg',ex:'ก่อตั้ง 30 ส.ค. 2547 เพื่อสร้างคลังรับ LNG แห่งแรกของประเทศไทย'},
+ {q:'คลังรับ LNG แห่งแรกของประเทศไทย (LMPT1) ตั้งอยู่ที่ใด?',a:['แหลมฉบัง จ.ชลบุรี','มาบตาพุด จ.ระยอง','สัตหีบ จ.ชลบุรี','จะนะ จ.สงขลา'],correct:1,time:10,img:'img/terminal.jpg',rimg:'img/a02.svg',ex:'Map Ta Phut LNG Terminal 1 ในนิคมอุตสาหกรรมมาบตาพุด จ.ระยอง'},
+ {q:'LMPT1 รับเรือ LNG ลำแรกในปี ค.ศ. ใด?',a:['2008','2011','2015','2018'],correct:1,time:10,img:'img/q03.svg',rimg:'img/a03.svg',ex:'เรือ commissioning cargo ลำแรกเทียบท่า มิ.ย. 2011 (พ.ศ. 2554)'},
+ {q:'LNG ลำแรกที่มาถึง LMPT1 มาจากประเทศใด?',a:['ออสเตรเลีย','มาเลเซีย','กาตาร์','สหรัฐอเมริกา'],correct:2,time:10,img:'img/q04.svg',rimg:'img/a04.svg',ex:'Qatargas ส่ง LNG มากับเรือ Golar Viking'},
+ {q:'ปัจจุบัน LMPT1 รับ LNG ได้กี่ล้านตันต่อปี?',a:['5','7.5','10','11.5'],correct:3,time:10,img:'img/q05.svg',rimg:'img/a05.svg',ex:'เริ่มที่ 5 ล้านตัน/ปี → ขยายเป็น 10 → 11.5 ล้านตัน/ปี'},
+ {q:'คลัง LMPT2 เดิมรู้จักกันในชื่อโครงการอะไร?',a:['หนองแฟบ','หนองคล้า','บ้านฉาง','พลา'],correct:0,time:10,img:'img/q06.svg',rimg:'img/a06.svg',ex:'Nong Fab LNG Receiving Terminal ต่อมาเปลี่ยนชื่อเป็น Map Ta Phut Terminal 2'},
+ {q:'LMPT2 รับ LNG ได้กี่ล้านตันต่อปี?',a:['5','7.5','10','11.5'],correct:1,time:10,img:'img/q07.svg',rimg:'img/a07.svg',ex:'LMPT2 รองรับ 7.5 ล้านตันต่อปี'},
+ {q:'ถังเก็บ LNG ของ LMPT2 แต่ละถังจุได้กี่ลูกบาศก์เมตร?',a:['160,000','200,000','250,000','300,000'],correct:2,time:10,img:'img/q08.svg',rimg:'img/a08.svg',ex:'LMPT2 มีถัง LNG 2 ถัง ถังละ 250,000 ลูกบาศก์เมตร'},
+ {q:'PTTLNG ร่วมทุนกับหน่วยงานใดใน LMPT2 จนเกิดเป็นบริษัท PE LNG?',a:['กฟภ.','กฟน.','กฟผ.','ปตท.สผ.'],correct:2,time:10,img:'img/q09.svg',rimg:'img/a09.svg',ex:'ปตท. และ กฟผ. ลงนามสัญญาร่วมทุนโครงการ LMPT2 เมื่อปี 2565'},
+ {q:'LMPT2 รับเรือ LNG ลำแรกในปี ค.ศ. ใด?',a:['2019','2020','2022','2024'],correct:2,time:10,img:'img/q10.svg',rimg:'img/a10.svg',ex:'เรือลำแรกจากกาตาร์มาถึง มิ.ย. 2022 (พ.ศ. 2565)'},
+ {q:'LNG ถูกเก็บที่อุณหภูมิประมาณเท่าไร?',a:['-40°C','-90°C','-162°C','-273°C'],correct:2,time:10,img:'img/q11.svg',rimg:'img/a11.svg',ex:'ทำก๊าซธรรมชาติให้เย็นถึง −162°C จะกลายเป็นของเหลว'},
+ {q:'เมื่อทำก๊าซธรรมชาติให้เป็น LNG ปริมาตรจะลดลงประมาณกี่เท่า?',a:['6 เท่า','60 เท่า','600 เท่า','6,000 เท่า'],correct:2,time:10,img:'img/q12.svg',rimg:'img/a12.svg',ex:'ปริมาตรลดลงราว 600 เท่า จึงขนส่งทางเรือข้ามทวีปได้คุ้มค่า'},
+ {q:'องค์ประกอบหลักของ LNG คือก๊าซอะไร?',a:['มีเทน','โพรเพน','บิวเทน','ไฮโดรเจน'],correct:0,time:10,img:'img/q13.svg',rimg:'img/a13.svg',ex:'มีเทน (CH₄) เป็นส่วนใหญ่ของก๊าซธรรมชาติ'}];
 const SAMPLE_FACE=[
  {practice:true,q:'ข้อซ้อม: หน้านี้ผสมจากใครบ้าง?',a:'น้องเหลือง',b:'น้องฟ้า',img:'img/f-mix.svg',fa:'img/f-yellow.svg',fb:'img/f-blue.svg',decoys:['น้องชมพู','น้องแดง','น้องม่วง','น้องส้ม'],time:30,ex:'เหลือง + ฟ้า = เขียว · เกมจริงจะเป็นหน้าคน 2 คนผสมกัน'}];
 const IMGF=['img','rimg','fa','fb'];
@@ -489,7 +489,7 @@ function editorView(errs){
       'ต่อข้อ: รูปหน้าผสม + รูปต้นแบบ 2 รูปพร้อมชื่อ + ชื่อหลอก 4 ชื่อ (เกมสลับตำแหน่ง 6 ชื่อให้เอง) · 📱 รูปจะขึ้นมือถือผู้เล่นด้วย ถ้าใส่เป็น path ใน repo (img/faces/...) · รูปที่อัปโหลดในหน้านี้ขึ้นเฉพาะจอใหญ่'),
     list,
     h('div',{class:'row'},
-      h('button',{class:'btn small',onclick:()=>{arr.push(quiz?{q:'',a:['','','',''],correct:0,time:20}:{q:'',a:'',b:'',img:'',fa:'',fb:'',decoys:['','','',''],time:30});save();ev()}},'+ เพิ่มข้อ'),
+      h('button',{class:'btn small',onclick:()=>{arr.push(quiz?{q:'',a:['','','',''],correct:0,time:10}:{q:'',a:'',b:'',img:'',fa:'',fb:'',decoys:['','','',''],time:30});save();ev()}},'+ เพิ่มข้อ'),
       h('button',{class:'btn ghost small',onclick:()=>fileIn.click()},'นำเข้า JSON'),
       h('button',{class:'btn ghost small',onclick:async()=>download('quiz-questions.json',JSON.stringify(await exportAll(),null,1),'application/json')},'ส่งออก JSON (2 เกม รวมรูป)'),
       h('button',{class:'btn ghost small',onclick:()=>{if(!confirm(quiz?`แทนที่เกม 1 ด้วยชุดคำถาม PTTLNG ${SAMPLE.length} ข้อ?`:'แทนที่เกม 2 ด้วยข้อซ้อมตัวอย่าง?'))return;if(quiz)QS=clone(SAMPLE);else FS=clone(SAMPLE_FACE);(quiz?saveQS:saveFS)();ev()}},quiz?'โหลดชุดคำถาม PTTLNG':'โหลดข้อซ้อมตัวอย่าง'),
