@@ -431,10 +431,12 @@ function landing(){
    ================================================================= */
 let QS=store.get('kq_questions',null)||clone(SAMPLE);
 let FS=store.get('kq_faces',null)||clone(SAMPLE_FACE);
-let SET=Object.assign({scoreMode:'active'},store.get('kq_settings',{}));SET.teamMode='choose';
+let SET=Object.assign({scoreMode:'active',play:'quiz'},store.get('kq_settings',{}));SET.teamMode='choose';
 const saveQS=()=>store.set('kq_questions',QS);
 const saveFS=()=>store.set('kq_faces',FS);
 const saveSET=()=>store.set('kq_settings',SET);
+const PLAY={quiz:[0],face:[1],both:[0,1]};
+const plays=i=>(PLAY[SET.play]||PLAY.quiz).includes(i); // which games the next room includes
 let G=null, HC=null, tick=null, hb=null, RESUME=null, ETAB=0;
 const curG=()=>G.games[G.gi];
 const curQ=()=>curG().qs[G.qi];
@@ -457,7 +459,7 @@ function editorView(errs){
       importAll(d).then(()=>ev()).catch(()=>alert('ไฟล์ไม่ถูกต้อง'))};r.readAsText(f)}});
   mount(h('div',{class:'wrap'},
     h('div',{class:'row',style:'gap:16px;margin-bottom:10px'},brand(),h('div',null,h('h1',{class:'ttl',style:'margin:0'},TITLE),h('div',{class:'mute'},EVENT+' · หน้าผู้จัดเกม'))),
-    h('p',{class:'mute'},'แก้คำถามทั้ง 2 เกมด้านล่าง แล้วกด “เปิดห้องเกม” — ผู้เล่นสแกน QR ครั้งเดียว เล่นเกม 1 ต่อเกม 2 ได้เลย (ข้อมูลบันทึกในเบราว์เซอร์นี้อัตโนมัติ)'),
+    h('p',{class:'mute'},'เลือกเกมที่จะเล่นในตั้งค่า แก้คำถามด้านล่าง แล้วกด “เปิดห้องเกม” — ถ้าเลือกเล่น 2 เกม ผู้เล่นสแกน QR ครั้งเดียว เล่นเกม 1 ต่อเกม 2 ได้เลย (ข้อมูลบันทึกในเบราว์เซอร์นี้อัตโนมัติ)'),
     location.protocol==='file:'?h('div',{class:'note'},'ตอนนี้เปิดจากไฟล์ในเครื่อง ผู้เล่นจะสแกน QR เข้าไม่ได้ — ให้เปิดเกมจากลิงก์เว็บ'):null,
     resume?h('div',{class:'note row'},h('span',{class:'grow'},`มีเกมค้างอยู่ (ห้อง ${resume.room}, ผู้เล่น ${Object.keys(resume.players).length} คน, ${GAMES[resume.gi].short})`),
       h('button',{class:'btn small',onclick:()=>hostResume(resume)},'กลับเข้าเกมเดิม'),
@@ -465,6 +467,10 @@ function editorView(errs){
     errs&&errs.length?h('div',{class:'err'},h('b',null,'แก้ก่อนเริ่มเกม:'),h('ul',{style:'margin:6px 0 0;padding-left:20px'},errs.map(e=>h('li',null,e)))):null,
     h('h2',null,'ตั้งค่า'),
     h('div',{class:'card row',style:'gap:24px'},
+      h('label',{class:'row'},h('b',null,'เกมที่จะเล่น'),h('select',{onchange:e=>{SET.play=e.target.value;saveSET();ev()}},
+        h('option',{value:'quiz',selected:SET.play==='quiz'},GAMES[0].short+' · '+GAMES[0].name+' อย่างเดียว'),
+        h('option',{value:'face',selected:SET.play==='face'},GAMES[1].short+' · '+GAMES[1].name+' อย่างเดียว'),
+        h('option',{value:'both',selected:SET.play==='both'},'ทั้ง 2 เกม ต่อกันในห้องเดียว'))),
       h('label',{class:'row'},'คะแนนทีม',h('select',{onchange:e=>{SET.scoreMode=e.target.value;saveSET()}},
         h('option',{value:'active',selected:SET.scoreMode==='active'},'เฉลี่ยเฉพาะคนที่ร่วมตอบ (แนะนำ)'),
         h('option',{value:'avg',selected:SET.scoreMode==='avg'},'เฉลี่ยทุกคนที่เข้าห้อง'),
@@ -478,7 +484,7 @@ function editorView(errs){
         h('span',{class:'mute',style:'font-size:14px'},'มีเพลงในตัวที่แต่งขึ้นใหม่ (ไม่ติดลิขสิทธิ์) และเสียงนับถอยหลัง/เฉลย/จบเกม')),
       musicSlot('lobby','เพลงตอนรอ / ดูอันดับ'),musicSlot('question','เพลงตอนตอบคำถาม')),
     resultsCard(),
-    h('div',{class:'tabs'},GAMES.map((g,i)=>h('button',{class:'tab'+(ETAB===i?' on':''),onclick:()=>{ETAB=i;ev()}},`${g.short} · ${g.name} (${(i?FS:QS).length} ข้อ)`))),
+    h('div',{class:'tabs'},GAMES.map((g,i)=>h('button',{class:'tab'+(ETAB===i?' on':''),onclick:()=>{ETAB=i;ev()}},`${g.short} · ${g.name} (${(i?FS:QS).length} ข้อ)`+(plays(i)?'':' · ไม่เล่น')))),
     h('p',{class:'mute',style:'margin-top:0'},quiz?'ติ๊กวงกลมหน้าคำตอบที่ถูก · ช่องคำตอบที่เว้นว่างจะไม่แสดง (ใช้ทำข้อ ถูก/ผิด ได้) · ติ๊ก “ข้อซ้อม” = ไม่คิดคะแนน':
       'ต่อข้อ: รูปหน้าผสม + รูปต้นแบบ 2 รูปพร้อมชื่อ + ชื่อหลอก 4 ชื่อ (เกมสลับตำแหน่ง 6 ชื่อให้เอง) · 📱 รูปจะขึ้นมือถือผู้เล่นด้วย ถ้าใส่เป็น path ใน repo (img/faces/...) · รูปที่อัปโหลดในหน้านี้ขึ้นเฉพาะจอใหญ่'),
     list,
@@ -591,11 +597,12 @@ function recCSV(r){
   return '﻿'+rows.map(x=>x.map(esc).join(',')).join('\r\n')}
 
 function validate(){
-  const e=[];if(!QS.length&&!FS.length)e.push('ยังไม่มีคำถามเลย');
-  QS.forEach((q,i)=>{const n='เกม 1 ข้อ '+(i+1);if(!q.q.trim())e.push(`${n}: ยังไม่ได้พิมพ์คำถาม`);
+  const e=[];
+  [0,1].filter(plays).forEach(i=>{if(!(i?FS:QS).length)e.push(`${GAMES[i].short} ยังไม่มีคำถามเลย`)});
+  if(plays(0))QS.forEach((q,i)=>{const n='เกม 1 ข้อ '+(i+1);if(!q.q.trim())e.push(`${n}: ยังไม่ได้พิมพ์คำถาม`);
     if(q.a.filter(x=>x.trim()).length<2)e.push(`${n}: ต้องมีคำตอบอย่างน้อย 2 ช่อง`);
     if(!(q.a[q.correct]||'').trim())e.push(`${n}: ช่องคำตอบที่ติ๊กว่าถูกยังว่างอยู่`)});
-  FS.forEach((q,i)=>{const n='เกม 2 ข้อ '+(i+1);
+  if(plays(1))FS.forEach((q,i)=>{const n='เกม 2 ข้อ '+(i+1);
     const names=[q.a,q.b,...(q.decoys||[])].map(s=>String(s||'').trim());
     if(!names[0]||!names[1])e.push(`${n}: ใส่ชื่อคนที่ 1 และคนที่ 2 (คำตอบที่ถูก)`);
     if(names.slice(2).filter(Boolean).length<4)e.push(`${n}: ใส่ชื่อหลอกให้ครบ 4 ชื่อ`);
@@ -605,8 +612,8 @@ function validate(){
 
 function startGame(){
   const errs=validate();if(errs.length){ev(errs);return window.scrollTo(0,0)}
-  const quiz=clone(QS).map(q=>({kind:'quiz',q:q.q.trim(),a:q.a.map(x=>x.trim()),correct:q.correct,time:q.time,img:q.img||'',rimg:q.rimg||'',ex:(q.ex||'').trim(),practice:!!q.practice}));
-  const face=clone(FS).map(f=>{const names=[f.a,f.b,...f.decoys].map(s=>String(s).trim()),ord=shuffle([0,1,2,3,4,5]);
+  const quiz=(plays(0)?clone(QS):[]).map(q=>({kind:'quiz',q:q.q.trim(),a:q.a.map(x=>x.trim()),correct:q.correct,time:q.time,img:q.img||'',rimg:q.rimg||'',ex:(q.ex||'').trim(),practice:!!q.practice}));
+  const face=(plays(1)?clone(FS):[]).map(f=>{const names=[f.a,f.b,...f.decoys].map(s=>String(s).trim()),ord=shuffle([0,1,2,3,4,5]);
     return {kind:'face',q:(f.q||'').trim()||'หน้านี้ผสมจากใครบ้าง?',a:ord.map(k=>names[k]),correct:[ord.indexOf(0),ord.indexOf(1)],time:f.time||30,img:f.img,fa:f.fa,fb:f.fb,ex:(f.ex||'').trim(),practice:!!f.practice}});
   if(SET.x2Last!==false)[quiz,face].forEach(qs=>{const real=qs.filter(q=>!q.practice);if(real.length>1)real[real.length-1].double=true});
   G={room:rid(5,'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'),b:0,phase:'lobby',gi:quiz.length?0:1,qi:-1,
